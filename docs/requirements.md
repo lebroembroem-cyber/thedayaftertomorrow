@@ -44,5 +44,5 @@ is saved.
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A visitor can book a festival ticket with a name and e-mail address and receives confirmation that the booking is saved. | Booking tickets; organisers need to know how many visitors will attend. | Open the booking page, submit a booking with test data and verify that a confirmation message appears and the booking is visible in /admin. | Passed - 29 Nov 2026 |
+| R2 | A visitor can view information about the festival, including location and contact details. | Visitors need to understand the event before booking. | Open the Home and Contact pages and verify that festival information is visible. | Passed - 29 Nov 2026 |
