@@ -7,7 +7,7 @@ import { ButtonLink } from '@/components/site/ButtonLink'
 import { Hero } from '@/components/site/Hero'
 import { Notice } from '@/components/site/Notice'
 import { Badge } from '@/components/ui/badge'
-import { SITE_NAME } from '@/content/campus-cycle'
+import { SITE_NAME } from '@/content/thedayaftertomorrow'
 import { formatWhen, imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 

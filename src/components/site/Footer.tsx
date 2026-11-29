@@ -7,7 +7,7 @@
 //
 // What to change for your own site: the short description, the links and the last line, below.
 import Link from 'next/link'
-import { SITE_NAME } from '@/content/campus-cycle'
+import { SITE_NAME } from '@/content/thedayaftertomorrow'
 
 const LINKS = [
   { href: '/about', label: 'About' },

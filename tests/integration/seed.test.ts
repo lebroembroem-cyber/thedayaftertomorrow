@@ -4,7 +4,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi, type MockIns
 import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import type { Payload } from 'payload'
-import { BOOKING_CONFIRMATION, MADE_UP_DATA_NOTICE } from '../../src/content/campus-cycle'
+import { BOOKING_CONFIRMATION, MADE_UP_DATA_NOTICE } from '../../src/content/thedayaftertomorrow'
 import { exampleWasAdded } from '../../src/seed/exampleFlag'
 import { runSeed } from '../../src/seed/run'
 import { NO_BLOB_STORE_MESSAGE, PAGES, seed } from '../../src/seed/seed'
