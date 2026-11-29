@@ -9,7 +9,7 @@ import { FramedCard } from '@/components/site/FramedCard'
 import { Hero } from '@/components/site/Hero'
 import { Notice } from '@/components/site/Notice'
 import { Badge } from '@/components/ui/badge'
-import { SITE_NAME } from '@/content/campus-cycle'
+import { SITE_NAME } from '@/content/thedayaftertomorrow'
 import { formatPrice, formatWhen, imageFrom, levelLabel } from '@/lib/format'
 import config from '@/payload.config'
 

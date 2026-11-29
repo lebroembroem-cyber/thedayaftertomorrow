@@ -1,4 +1,4 @@
-// What this is: the bottom of every page: what Campus Cycle is, the small print links (with Contact,
+// What this is: the bottom of every page: what Thedayaftertomorrow is, the small print links (with Contact,
 // where the place and the e-mail address are), and one honest line saying the site is a made-up example.
 //
 // It reads nothing from the database on purpose: it is on every page, the "not found" page too, and
@@ -7,7 +7,7 @@
 //
 // What to change for your own site: the short description, the links and the last line, below.
 import Link from 'next/link'
-import { SITE_NAME } from '@/content/campus-cycle'
+import { SITE_NAME } from '@/content/thedayaftertomorrow'
 
 const LINKS = [
   { href: '/about', label: 'About' },
