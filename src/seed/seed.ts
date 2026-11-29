@@ -30,7 +30,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { CollectionSlug, Payload, Where } from 'payload'
-import { CAMPUS_CYCLE, MADE_UP_DATA_NOTICE } from '../content/campus-cycle'
+import { THEDAYAFTERTOMORROW, MADE_UP_DATA_NOTICE } from '@/content/thedayaftertomorrow'
 import { PlainError } from '../lib/plainError'
 import { richText } from './richText'
 
@@ -107,7 +107,7 @@ export const PAGES = [
       { heading: 'Checks and repairs' },
       // No times here: the clinic's own page shows them from its record, once it is open.
       {
-        paragraph: 'Bring your bicycle for a check or a repair. When the repair clinic is open, you first book a time slot on its page.',
+        paragraph: 'Come and enjoy a day full of music, good vibes and fun! Discover amazing artists, spend time with friends and create unforgettable memories. Our festival is the perfect place to celebrate together!',
       },
       { heading: 'Where to find us' },
       // A link, not the address: the Contact page shows the place from the Site facts global.
@@ -281,7 +281,7 @@ export async function seed(
   } else {
     await payload.updateGlobal({
       slug: 'site-facts',
-      data: { pricingRule: CAMPUS_CYCLE.pricingRule, place: CAMPUS_CYCLE.place, email: CAMPUS_CYCLE.email },
+      data: { pricingRule: THEDAYAFTERTOMORROW.pricingRule, place: THEDAYAFTERTOMORROW.place, email: THEDAYAFTERTOMORROW.email },
       overrideAccess: true,
     })
     result.created += 1

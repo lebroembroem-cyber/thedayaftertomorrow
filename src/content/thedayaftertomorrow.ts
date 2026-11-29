@@ -28,7 +28,7 @@ export const SITE_NAME = 'Thedayaftertomorrow'
 // what the page is and which site it belongs to. Used by src/app/(site)/layout.tsx.
 export const SITE_TITLE = { default: SITE_NAME, template: `%s · ${SITE_NAME}` }
 
-export const CAMPUS_CYCLE = {
+export const THEDAYAFTERTOMORROW = {
   // The place, the e-mail address and the pricing rule (below) go into the Site facts global
   // (src/globals/SiteFacts.ts): every page that shows them reads them from there.
   place: 'Thedayaftertomorrow, Festival site 1',
