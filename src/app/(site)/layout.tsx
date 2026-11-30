@@ -21,8 +21,12 @@ export const metadata: Metadata = {
   // The site's name on the home page's tab; every other page gives its own part, and the name is added
   // after it (src/content/campus-cycle.ts, SITE_TITLE).
   title: SITE_TITLE,
+<<<<<<< HEAD
   description:
     'Thedayaftertomorrow: bicycle maintenance workshops and a repair clinic at the college. A fictional example site for the course Building better websites.',
+=======
+  description: 'Thedayaftertomorrow: a music festival that brings together live performances and great vibes.',
+>>>>>>> 9a935f8a6eb48f5b5b0708054d18a00bf0af4dab
 }
 
 export default function SiteLayout({ children }: { children: ReactNode }) {

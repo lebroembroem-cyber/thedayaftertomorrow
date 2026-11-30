@@ -8,7 +8,11 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 
 // W4: put your own name in this tagline
+<<<<<<< HEAD
 const TAGLINE = 'Bicycle workshops on campus · a site by the Thedayaftertomorrow team'
+=======
+const TAGLINE = 'Music memories and unforgettable nights · a site by the Thedayaftertomorrow team'
+>>>>>>> 9a935f8a6eb48f5b5b0708054d18a00bf0af4dab
 
 type HeroProps = {
   title: string

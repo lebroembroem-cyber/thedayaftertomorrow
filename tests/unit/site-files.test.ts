@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { SITE_NAME } from '../../src/content/campus-cycle'
+import { SITE_NAME } from '../../src/content/thedayaftertomorrow'
 import { EXAMPLE } from '../setup/example'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
