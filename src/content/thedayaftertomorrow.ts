@@ -1,3 +1,4 @@
+
 // The facts of the example site. When you turn the starter into your own project, this file and the
 // seed are where the example content lives.
 //
