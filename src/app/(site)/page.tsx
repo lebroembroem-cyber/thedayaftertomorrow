@@ -1,4 +1,4 @@
-﻿// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
+// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
 // the records editors keep in /admin (the home page's title and intro, the clinic, and the pricing rule
 // in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
 // every page at once.
@@ -48,14 +48,14 @@ export default async function HomePage() {
           <h2 id="clinic" className="text-2xl">Repair clinic</h2>
           {clinic ? (
             <>
-              <p className="font-semibold">{clinic.name} Â· {formatWhen(clinic)}</p>
+              <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
               <p>{clinic.summary}</p>
               <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
             </>
           ) : (
             <>
-              <p className="font-semibold">The repair clinic opens soon</p>
-              <p>When it opens, you can book a time slot here and bring your bicycle for a check or a repair.</p>
+              <p className="font-semibold">Festival programme coming soon</p>
+              <p>Check back for festival activities and booking details</p>
             </>
           )}
         </div>

@@ -36,8 +36,8 @@ export default async function ClinicsPage() {
       />
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">The repair clinic opens soon</p>
-          <p>When it opens, you can book a time slot on this page and bring your bicycle for a check or a repair.</p>
+          <p className="font-heading text-xl font-extrabold">Festival programme coming soon</p>
+          <p>Check back for festival activities and booking details</p>
         </Notice>
       ) : (
         <ul className="grid max-w-3xl gap-block">
