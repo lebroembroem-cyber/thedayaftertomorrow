@@ -1,4 +1,4 @@
-// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
+﻿// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
 // the records editors keep in /admin (the home page's title and intro, the clinic, and the pricing rule
 // in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
 // every page at once.
@@ -8,11 +8,7 @@ import { Hero } from '@/components/site/Hero'
 import { Notice } from '@/components/site/Notice'
 import { Badge } from '@/components/ui/badge'
 import { SITE_NAME } from '@/content/thedayaftertomorrow'
-<<<<<<< HEAD
-import { formatPrice, formatWhen, imageFrom, levelLabel } from '@/lib/format'
-=======
-import { formatWhen, imageFrom } from '@/lib/format'
->>>>>>> 9a935f8a6eb48f5b5b0708054d18a00bf0af4dab
+import { formatPrice, formatWhen, imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 
 // Read the database on every visit, never once while the site is built: editors' changes then show
@@ -52,7 +48,7 @@ export default async function HomePage() {
           <h2 id="clinic" className="text-2xl">Repair clinic</h2>
           {clinic ? (
             <>
-              <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
+              <p className="font-semibold">{clinic.name} Â· {formatWhen(clinic)}</p>
               <p>{clinic.summary}</p>
               <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
             </>
