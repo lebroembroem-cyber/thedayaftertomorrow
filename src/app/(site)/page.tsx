@@ -8,7 +8,11 @@ import { Hero } from '@/components/site/Hero'
 import { Notice } from '@/components/site/Notice'
 import { Badge } from '@/components/ui/badge'
 import { SITE_NAME } from '@/content/thedayaftertomorrow'
+<<<<<<< HEAD
+import { formatPrice, formatWhen, imageFrom, levelLabel } from '@/lib/format'
+=======
 import { formatWhen, imageFrom } from '@/lib/format'
+>>>>>>> 9a935f8a6eb48f5b5b0708054d18a00bf0af4dab
 import config from '@/payload.config'
 
 // Read the database on every visit, never once while the site is built: editors' changes then show

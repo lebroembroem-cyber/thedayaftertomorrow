@@ -27,6 +27,10 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { MADE_UP_DATA_NOTICE } from '@/content/thedayaftertomorrow'
+<<<<<<< HEAD
+import type { Repair } from '@/payload-types'
+=======
+>>>>>>> 9a935f8a6eb48f5b5b0708054d18a00bf0af4dab
 import type { BookingField, BookingResult, BookingValues } from '@/tasks/book-slot/createBooking'
 import { saveBooking } from '@/tasks/book-slot/saveBooking'
 import { typedValues } from '@/tasks/book-slot/typedValues'
