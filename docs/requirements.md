@@ -1,5 +1,5 @@
 # Requirements
-
+Written by: Maud en Thibault
 What the site must do, written so that someone else can check it. Each requirement expresses a need of
 your users, and has a check that passes or fails on the live site. Add a row per requirement.
 
