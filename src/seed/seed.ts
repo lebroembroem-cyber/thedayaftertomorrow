@@ -1,10 +1,5 @@
 // The seed: puts the Thedayaftertomorrow example content into a new site's database, so the site has real
-<<<<<<< HEAD
-// workshops, topics, prices, pages and images to show from its very first day.
-=======
 // pages and images to show from its very first day.
->>>>>>> 9a935f8a6eb48f5b5b0708054d18a00bf0af4dab
-//
 // It adds the example content ONCE PER DATABASE. After a run that finished without an error, it notes
 // that in the database (one row in a small table of its own: src/seed/exampleFlag.ts). Every later run
 // reads that note first and adds nothing (src/seed/run.ts):
@@ -95,15 +90,10 @@ export const PAGES = [
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
     // says "The repair clinic opens soon".
     intro:
-<<<<<<< HEAD
-      'Thedayaftertomorrow is the bicycle repair service at the college. Learn to look after your own bicycle in a short maintenance workshop.',
-    // No body: everything else on the home page comes from its own record: the workshops, the clinic,
     // and the pricing rule from the Site facts global.
-=======
       'Thedayaftertomorrow is a unique music festival that brings together live performances, delicious food and great vibes.',
     // No body: everything else on the home page comes from its own record: the clinic, and the pricing
     // rule from the Site facts global.
->>>>>>> 9a935f8a6eb48f5b5b0708054d18a00bf0af4dab
   },
   {
     title: 'About Thedayaftertomorrow',
@@ -112,11 +102,7 @@ export const PAGES = [
     body: richText([
       {
         paragraph:
-<<<<<<< HEAD
           'Thedayaftertomorrow is a fictional bicycle repair service at a college. Two staff members run it. It also offers short maintenance workshops.',
-=======
-          'Learn more about Thedayaftertomorrow, our mission and the people behind it.',
->>>>>>> 9a935f8a6eb48f5b5b0708054d18a00bf0af4dab
       },
       { heading: 'Checks and repairs' },
       // No times here: the clinic's own page shows them from its record, once it is open.
