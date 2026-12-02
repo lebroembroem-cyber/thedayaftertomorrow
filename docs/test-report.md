@@ -82,7 +82,7 @@ and a child without asking.
 - **Finding:** 1
 - **Fixed or not fixed:** fixed
 - **What we changed:** We made the Stages menu item more visible and moved it closer to Home.
-- **Pull request:** #10
+- **Pull request:** #9
 
 ## The release check
 
