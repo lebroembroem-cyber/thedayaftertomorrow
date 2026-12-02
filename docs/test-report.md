@@ -38,7 +38,7 @@ library. Date of the test: 6 May 2026.
 - **Task:** "Find the Main Stage and check what equipment visitors should bring."
 - **Who took part:** One fellow learner who had never used our website before.
 - **Success:** The participant can find the Main Stage page and identify the required equipment without assistance.
-- **Version of the site:** Live site 
+- **Version of the site:** Live site. 
 - **Device and browser:** Laptop with Google Chrome
 - **Place:** At school.
 - **Date of the test:** 2 December 2026
