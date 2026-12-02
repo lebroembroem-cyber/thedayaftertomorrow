@@ -1,8 +1,8 @@
 // The facts of the example site. When you turn the starter into your own project, this file and the
 // seed are where the example content lives.
 //
-// Campus Cycle is a made-up bicycle repair service at a college. Every fact here comes from the
-// course's Campus Cycle fact sheet, so the site, the lessons and the exercises all tell the same story.
+// Thedayaftertomorrow is a made-up bicycle repair service at a college. Every fact here comes from the
+// course's Thedayaftertomorrow fact sheet, so the site, the lessons and the exercises all tell the same story.
 //
 // The seed (src/seed/seed.ts) copies these facts into the database ONCE per database: after its first
 // complete run it notes in the database that the example was added, and every later run, on each
@@ -21,9 +21,9 @@
 // `as const` makes every value here fixed: TypeScript then knows, for example, that the puncture
 // workshop's day is exactly 'Tuesday', not just "some text", and warns about a typo anywhere it is used.
 
-// The site's name: in the header, the footer and every browser tab ("<Page> · Campus Cycle", from
+// The site's name: in the header, the footer and every browser tab ("<Page> · Thedayaftertomorrow", from
 // SITE_TITLE below). Change it here, once.
-export const SITE_NAME = 'Campus Cycle'
+export const SITE_NAME = 'Thedayaftertomorrow'
 
 // The browser tab's title. The home page shows the name alone; every other page gives only its own part
 // (such as "Workshops") and Next.js adds " · " and the name after it, so a tab or a bookmark says both
@@ -33,8 +33,13 @@ export const SITE_TITLE = { default: SITE_NAME, template: `%s · ${SITE_NAME}` }
 export const CAMPUS_CYCLE = {
   // The place, the e-mail address and the pricing rule (below) go into the Site facts global
   // (src/globals/SiteFacts.ts): every page that shows them reads them from there.
+<<<<<<< HEAD
   place: 'Workshop B, Student Centre',
   email: 'hello@Thedayaftertomorrow.example',
+=======
+  place: 'The Day After Tomorrow Festival, Belgium',
+  email: 'hello@thedayaftertomorrow.example',
+>>>>>>> 6c4091f83b8ef782b435302a19a27befba2200df
   // Only the puncture workshop has a stated end time. The others have none on purpose: never make one
   // up. The gear workshop must end by 15:00 (its latestEnd), because the Saturday repair clinic uses
   // the same room from 15:00. That is a limit, not an end time.

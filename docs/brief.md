@@ -1,5 +1,5 @@
 # Project brief
-
+Written by: Maud en Dré
 The short description of your site: who it is for and what it does. Its reader has never seen your
 site, so write what a stranger needs to understand it. Keep the brief
 to one page; the details belong in `docs/requirements.md`.
@@ -30,10 +30,10 @@ made-up city library. It runs author talks, a reading group and story hours for 
 
 </td></tr></table>
 
-- **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
-- **Who runs it:** TODO:
-- **What it offers:** TODO:
-- **Real or made up:** TODO:
+- **The promise:** The Day After Tomorrow helps festival visitors to find festival information and book tickets, so that the organisers can manage attendance and plan the event.
+- **Who runs it:** The Day After Tomorrow festival team.
+- **What it offers:** Festival information, artist line-ups, ticket booking and contact information.
+- **Real or made up:** Made up.
 
 ## Its users
 
@@ -53,17 +53,17 @@ count them at two events.
 
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Festival visitor | Find information and book a ticket | A confirmed booking and festival information |
+| Festival organiser | Manage bookings and festival content | Up-to-date visitor and event information|
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| tomorrowland.com | November 2026 | Clear event information is important |
+| rockwerchter.be | November 2026 | Simple ticket booking improves usability |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| TODO: | TODO: |
+| How many visitors will use the booking system | Test the site during project reviews |
 
 ## The two tasks, ranked
 
@@ -88,16 +88,16 @@ tells the library how many people are coming.
 
 </td></tr></table>
 
-1. **Task 1 (the primary task):** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-2. **Task 2:** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
+1. **Task 1 (the primary task):** Book a festival ticket
+   - **Type:** transactional
+   - **Outcome:** The visitor has a saved ticket booking
+   - **When it fails:** Visitors cannot reserve a place
+2. **Task 2:** Find information about the festival
+   - **Type:** informational
+   - **Outcome:** The visitor understands the festival programme and location
+   - **When it fails:** Visitors do not know what the festival offers
 
-**Why task 1 must work first:** TODO: two or three sentences
+**Why task 1 must work first:** Ticket booking is the most important part of the site because organisers need accurate booking information. Without bookings, they cannot estimate attendance or plan the festival correctly.
 
 ## Constraints
 
@@ -114,7 +114,7 @@ people, time and budget. If you have nothing to add, write "None".
 - Test data only: made-up names, e-mail addresses and bookings, never real personal data.
 - No payments.
 - Free plans only.
-- TODO: add any other constraint your project has, or write "None".
+- This project is for educational purposes only.
 
 ## Not in this version
 
@@ -131,5 +131,6 @@ events are full more than a week before they take place.
 
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Online payments | Not required for the assignment | A real festival requires ticket sales |
+| User reviews | Not essential for the first version | Visitors request feedback features |
+
