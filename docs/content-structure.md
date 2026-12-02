@@ -1,7 +1,7 @@
 For teams; a learner working alone can delete this file.
 
 # Content and structure
-
+Written by: Maud
 What content your site holds and how it is organised. It is read by everyone who adds a page or a
 field, so the site keeps one structure.
 
@@ -42,8 +42,8 @@ list and each event's page. Status: checked.
 
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: to write, written or checked |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: |
+| Festival stages | Where does an activity take place? | Festival organisers | Content manager | Stages page, stage detail page | checked |
+| Time slots | When does an activity take place?| Festival schedule | Event coordinator | Schedule page, stage detail page | checked |
 
 ## Content model
 
@@ -69,18 +69,18 @@ event's page lists its speakers, and each speaker's page lists their events.
 
 | Collection | Its fields |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Rooms | name, slug, day, starttime, endtime, summary, capacity |
+| timeslots | day, starttime, endtime |
+| equipment | name, description |
+| activities | name, slug, summary, room, timeslot |
 
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
-| TODO: two collections | TODO: |
-| TODO: two collections | TODO: |
+| Rooms and timeslots | one-to-many: |
+| rooms and equipment | many-to-many |
 
-- **Our many-to-many:** TODO: the two collections, and the page that shows it from each side
-- **Our drawing:** TODO: the line that shows the picture
+- **Our many-to-many:** Rooms ↔ Equipment. A room page shows its equipment, and an equipment page shows the rooms where it is required.
+- **Our drawing:** needs to be fixed
 
 ## Sitemap
 
@@ -98,14 +98,14 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: | TODO: |
+| Home | / | Introduce the festival | stages, activities |
+| stages | rooms | show all festival stages | Stage detail page |
 
 | Page that does not count | Address |
 | --- | --- |
-| The confirmation page | TODO: |
-| The privacy page | TODO: |
-| The not-found page | TODO: what a user sees at an address that does not exist |
+| The confirmation page | confirmation |
+| The privacy page | privacy |
+| The not-found page | 404 |
 
 ## Navigation labels
 
@@ -119,8 +119,8 @@ users use, and give your reason where a choice was not obvious.
 
 </td></tr></table>
 
-- **The words in our main menu:** TODO: in the order they appear
-- **Why users will understand these words:** TODO:
+- **The words in our main menu:** Home, Stages, Activities, Equipment, About
+- **Why users will understand these words:** They are clear, short and match the language visitors use when looking for festival information.
 
 ## Each user task, step by step
 
@@ -140,14 +140,14 @@ steps on the live site without asking you.
 
 </td></tr></table>
 
-**Task 1:** TODO: the name of your primary task
+**Task 1:** Find a festival activity
 
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the Home page, the user selects **Activities**.
+2. The Activities page shows all planned activities and the user opens one.
+3. The activity page shows the stage, time and details of the activity.
 
 **Task 2:** TODO: the name of your second task
 
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the Home page, the user selects **Equipment**.
+2. The Equipment page shows all required items and the user opens one.
+3. The equipment page explains what visitors should bring and where it is needed.
