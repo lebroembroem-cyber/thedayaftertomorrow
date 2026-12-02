@@ -18,6 +18,7 @@ import { SiteFacts } from './globals/SiteFacts'
 import { restrictLinkedDeletion } from './lib/modelSchema'
 import { createFirstAdmin } from './lib/firstAdmin'
 import { isEditor } from './access'
+import { Equipment } from './collections/Equipment'
 // A Neon (or Vercel Storage) connection string's `sslmode=require`/`prefer` makes `pg` print a
 // "SECURITY WARNING" on every connection - this Payload's own pool opens with the database address
 // directly, so without this it printed on every `npm run dev` and every production function. Shared
@@ -49,7 +50,7 @@ const config = buildConfig({
     },
   },
   // Members: the optional members' area, off unless MEMBERS_AREA=on (src/lib/membersArea.ts).
-  collections: [Users, Media, Pages, Clinics, TimeSlots, Bookings, Throttle, Members],
+  collections: [Users, Media, Pages, Clinics, TimeSlots, Bookings, Equipment, Throttle, Members],
   globals: [SiteFacts],
   plugins: [vercelBlobStorage({
     enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),

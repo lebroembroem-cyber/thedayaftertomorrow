@@ -57,6 +57,8 @@ export const Bookings: CollectionConfig = {
       type: 'textarea',
     },
     // Add new booking fields here.
+        { name: 'groupSize', label: 'Group size', type: 'number', min: 1, max: 40 },
+      
 
     // The optional members' area (src/lib/membersArea.ts): the member who was logged in when they
     // booked. Only the booking form's server code fills it in, from the log-in cookie, never from what
