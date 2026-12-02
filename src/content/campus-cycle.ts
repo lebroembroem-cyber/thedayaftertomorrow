@@ -33,13 +33,10 @@ export const SITE_TITLE = { default: SITE_NAME, template: `%s · ${SITE_NAME}` }
 export const CAMPUS_CYCLE = {
   // The place, the e-mail address and the pricing rule (below) go into the Site facts global
   // (src/globals/SiteFacts.ts): every page that shows them reads them from there.
-<<<<<<< HEAD
-  place: 'Workshop B, Student Centre',
-  email: 'hello@Thedayaftertomorrow.example',
-=======
+
   place: 'The Day After Tomorrow Festival, Belgium',
   email: 'hello@thedayaftertomorrow.example',
->>>>>>> 6c4091f83b8ef782b435302a19a27befba2200df
+  
   // Only the puncture workshop has a stated end time. The others have none on purpose: never make one
   // up. The gear workshop must end by 15:00 (its latestEnd), because the Saturday repair clinic uses
   // the same room from 15:00. That is a limit, not an end time.
