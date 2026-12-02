@@ -126,7 +126,7 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 
 </td></tr></table>
 
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** Festival Registration Form on the Stage page
 
 | State | What the user sees |
 | --- | --- |
