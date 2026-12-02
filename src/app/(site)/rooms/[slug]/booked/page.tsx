@@ -52,8 +52,8 @@ export default async function BookedPage({ params, searchParams }: Props) {
         <PageTitle title="Booking confirmation" tone="yellow" />
         <Notice tone="warning" label="Please note" className="max-w-3xl">
           <p className="font-heading text-xl font-extrabold">We can&apos;t show this booking confirmation.</p>
-          <p>The link may be incomplete or out of date. The clinic&apos;s page shows its times and how many places each one has left.</p>
-          <ButtonLink href={`/rooms/${clinic.slug}`} variant="secondary" className="mt-2 w-fit">Back to the clinic</ButtonLink>
+          <p>The link may be incomplete or out of date. The room&apos;s page shows its times and how many places each one has left.</p>
+          <ButtonLink href={`/rooms/${clinic.slug}`} variant="secondary" className="mt-2 w-fit">Back to the room</ButtonLink>
         </Notice>
       </div>
     )
@@ -104,7 +104,7 @@ export default async function BookedPage({ params, searchParams }: Props) {
           </dl>
         </section>
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href={`/rooms/${clinic.slug}`} variant="secondary">Back to the clinic</ButtonLink>
+          <ButtonLink href={`/rooms/${clinic.slug}`} variant="secondary">Back to the room</ButtonLink>
           <ButtonLink href="/" variant="quiet">Home</ButtonLink>
         </div>
       </div>
