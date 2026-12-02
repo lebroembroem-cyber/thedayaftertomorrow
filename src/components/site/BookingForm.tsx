@@ -136,6 +136,14 @@ export function BookingForm(props: BookingFormProps) {
           <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={values.email} className="scroll-mt-16" {...problem('email')} />
           {errors.email && <FieldError id="email-error">{errors.email}</FieldError>}
         </div>
+               
+         <div className="grid gap-2">
+          <Label htmlFor="groupSize">
+            How many people <span className="font-normal text-ink-soft">(optional)</span>
+          </Label>
+          <Input id="groupSize" name="groupSize" type="number" inputMode="numeric" min={1} max={40} defaultValue={values.groupSize} className="scroll-mt-16" {...problem('groupSize')} />
+          {errors.groupSize && <FieldError id="groupSize-error">{errors.groupSize}</FieldError>}
+        </div>
 
         <div className="grid gap-2">
           <Label htmlFor="note">

@@ -1,4 +1,4 @@
-// One clinic's page, /clinics/<slug>: example task 2, "book a clinic slot". It shows the clinic and
+// One clinic's page, /rooms/<slug>: example task 2, "book a clinic slot". It shows the clinic and
 // the booking form with the time slots that have not started yet and their places left.
 // The checks and the save are in src/tasks/book-slot/ (see its README.md).
 //
@@ -7,6 +7,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { cache } from 'react'
@@ -29,7 +30,7 @@ type Props = { params: Promise<{ slug: string }> }
 // cache(): the page and its browser-tab title ask for the same record once per visit.
 const findClinic = cache(async (slug: string) => {
   const payload = await getPayload({ config })
-  const found = await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 0, limit: 1, joins: false })
+  const found = await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 1, limit: 1, joins: false })
   return found.docs[0]
 })
 
@@ -92,7 +93,7 @@ export default async function ClinicPage({ params }: Props) {
 
   return (
     <article className="pb-6">
-      <ParentLink href="/clinics" label="Repair clinic" current={clinic.name} />
+      <ParentLink href="/rooms" label="Repair clinic" current={clinic.name} />
       <PageTitle
         title={clinic.name}
         intro="Choose a time, book it here, and bring your bicycle for a check or a repair."
@@ -107,6 +108,12 @@ export default async function ClinicPage({ params }: Props) {
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
             <dt className="text-ink-soft">When</dt>
             <dd className="font-semibold">{formatWhen(clinic)}</dd>
+                        {clinic.capacity && (
+              <>
+                <dt className="text-ink-soft">Fits</dt>
+                <dd className="font-semibold">{clinic.capacity} people</dd>
+              </>
+            )}
             {facts.place && (
               <>
                 <dt className="text-ink-soft">Place</dt>
@@ -119,7 +126,20 @@ export default async function ClinicPage({ params }: Props) {
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
             <h2 id="about" className="text-2xl">About the clinic</h2>
-            <p className="max-w-(--container-reading)">{clinic.summary}</p>
+            <p className="max-w-(--container-reading)">{clinic.summary}       {(clinic.equipment ?? []).length > 0 && (
+         <section aria-labelledby="equipment" className="grid gap-3">
+           <h2 id="equipment" className="text-2xl">Equipment</h2>
+           <ul className="grid gap-1">
+             {(clinic.equipment ?? []).map((item) =>
+               typeof item === 'object' ? (
+                 <li key={item.id}>
+                   <Link href={`/equipment/${item.slug}`}>{item.name}</Link>
+                 </li>
+               ) : null,
+             )}
+           </ul>
+         </section>
+       )}</p>
           </section>
 
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
