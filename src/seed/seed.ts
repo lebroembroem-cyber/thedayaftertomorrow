@@ -87,8 +87,8 @@ export const PAGES = [
   {
     title: 'Thedayaftertomorrow',
     slug: 'home',
-    // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The repair clinic opens soon".
+    // No word About the room's times here: it is not in the seed, and until you add it the home page
+    // says "The rooms open soon".
     intro:
     // and the pricing rule from the Site facts global.
       'Thedayaftertomorrow is a unique music festival that brings together live performances, delicious food and great vibes.',
@@ -127,7 +127,7 @@ export const PAGES = [
   {
     title: 'Contact',
     slug: 'contact',
-    intro: 'Questions about the repair clinic? Send us an e-mail.',
+    intro: 'Questions about the Rooms? Send us an e-mail.',
     // Prose only: the Contact page shows the e-mail address and the place from the Site facts global.
     body: richText([
       { paragraph: 'There is no contact form on this site: send an e-mail instead.' },
