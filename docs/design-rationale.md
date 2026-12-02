@@ -34,8 +34,7 @@ on the event's page, under the seats left, so that the user sees both at once.
 
 </td></tr></table>
 
-- **Our sketches:** ![Home page phone](sketch-home-phone.jpg)
-  ![Home page laptop](sketch-home-laptop.jpg)
+- **Our sketches:** nog geen sketches
 - **What we changed between them:** In the first sketch, the festival stages were displayed in a long list. In the second sketch, they were displayed as cards with images to make browsing easier. We also moved the schedule section higher on the page so visitors can quickly find upcoming events
 
 ## Palette and type
