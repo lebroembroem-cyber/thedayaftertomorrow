@@ -1,7 +1,7 @@
 For teams; a learner working alone can delete this file.
 
 # Design rationale
-
+Maud
 Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
 they know what each choice protects.
 
@@ -34,8 +34,9 @@ on the event's page, under the seats left, so that the user sees both at once.
 
 </td></tr></table>
 
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:** ![Home page phone](sketch-home-phone.jpg)
+  ![Home page laptop](sketch-home-laptop.jpg)
+- **What we changed between them:** In the first sketch, the festival stages were displayed in a long list. In the second sketch, they were displayed as cards with images to make browsing easier. We also moved the schedule section higher on the page so visitors can quickly find upcoming events
 
 ## Palette and type
 
@@ -53,15 +54,15 @@ Contrast Checker. We chose a warm background because the library's own posters u
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| festival purple | Buttons and highlights |
+| Neon Pink | Call-to-action elements |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| #FFFFFF | #111827 | 15.91:1 | WebAIM Contrast Checker |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+- **Our fonts and sizes:** Poppins, 32px-48px
+- **Why these colours and fonts fit our users:** The bright colours create an energetic festival atmosphere. The fonts are modern and easy to read on both mobile and desktop devices.
 
 ## Layout at phone and laptop width
 
@@ -77,8 +78,8 @@ laptop, the cards are three in a row and the filters stay visible on the left.
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home: | Single-column layout with stacked sections | Multi-column layout with hero banner and featured stages |
+| Stages | One card per row | Three cards per row |
 
 ## The principles we applied
 
@@ -102,9 +103,9 @@ events list and on each event's page.
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status | The visitor always sees stage times and availability | Schedule and stage pages |
+| Error prevention | Required fields are validated before submission | Registration form |
+| Fitts's Law | Large buttons for navigation and booking | Navigation bar and forms |
 
 ## Forms and feedback
 
@@ -129,13 +130,13 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | Required fields are marked clearly |
+| Pending | Loading spinner and "Submitting..." message |
+| Invalid | Error message explaining what is missing |
+| Full | Message saying the event is fully booked |
+| Failed | Message explaining that something went wrong |
+| Repeated | Message informing the visitor that the registration already exists |
+| Saved | Confirmation message that registration was successful |
 
 ## What makes it our own
 
@@ -149,5 +150,5 @@ first. We kept the starter's form layout, because most of our users reserve on a
 
 </td></tr></table>
 
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** We added a festival theme with bright colours, stage cards, event schedules, custom images and festival-specific language.
+- **What we kept from the starter, and why it fits our users:** We kept the responsive navigation structure because most visitors will access the website on their phones during the festival.
