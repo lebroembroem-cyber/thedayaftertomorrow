@@ -146,7 +146,7 @@ steps on the live site without asking you.
 2. The Activities page shows all planned activities and the user opens one.
 3. The activity page shows the stage, time and details of the activity.
 
-**Task 2:** TODO: the name of your second task
+**Task 2:** Check what to bring for a festival activity
 
 1. On the Home page, the user selects **Equipment**.
 2. The Equipment page shows all required items and the user opens one.
