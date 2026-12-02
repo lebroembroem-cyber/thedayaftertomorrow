@@ -40,7 +40,7 @@ library. Date of the test: 6 May 2026.
 - **Success:** The participant can find the Main Stage page and identify the required equipment without assistance.
 - **Version of the site:** Live site 
 - **Device and browser:** Laptop with Google Chrome
-- **Place:** At school
+- **Place:** At school.
 - **Date of the test:** 2 December 2026
 
 ## What we saw
