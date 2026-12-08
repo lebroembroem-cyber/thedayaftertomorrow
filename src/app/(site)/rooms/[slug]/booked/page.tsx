@@ -1,96 +1,151 @@
-// The rooms, /rooms, with a filter in the address: /rooms?equipment=upright-piano lists only the rooms
-// that have that equipment. The filter is a plain form that sends with GET, so it works without
-// JavaScript, the Back button returns to it, and a filtered list can be bookmarked or shared.
+// The booking confirmation, /rooms/<slug>/booked?ref=<booking id>.<signature>. The booking form
+// opens it after a booking was saved. It says only what really happened: it shows the clinic and the
+// time of the booking named in the link, and only when the link's signature is right
+// (src/tasks/book-slot/receipt.ts). A link that is missing, changed or made up never claims a booking.
+//
+// Never on this page: the booking's name, e-mail address or note, or anything about another booking.
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
-import { FramedCard } from '@/components/site/FramedCard'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
-import { formatWhen, imageFrom } from '@/lib/format'
+import { TrackStep } from '@/components/site/TrackStep'
+import { BOOKING_CONFIRMATION } from '@/content/thedayaftertomorrow'
+import { formatSlotTime } from '@/lib/format'
+import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
+import { bookingIdFromRef } from '@/tasks/book-slot/receipt'
 
 export const dynamic = 'force-dynamic'
 
-// The page's picture, from the media library. To use another one, upload it in /admin and put its
-// file name here.
-const ROOMS_IMAGE = 'clinic-tools'
+// A confirmation is for one user: search engines should not list it.
+export const metadata: Metadata = { title: 'Booking confirmation', robots: { index: false } }
 
-export const metadata: Metadata = {
-  title: 'Rooms',
-  description: 'The practice rooms of Riverside Voices, with what each one has.',
+type Props = {
+  params: Promise<{ slug: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
-// The address's ?equipment=... (Next.js passes it; a test may call the page without it).
-type Props = { searchParams?: Promise<{ equipment?: string }> }
-
-export default async function RoomsPage({ searchParams }: Props = {}) {
-  const { equipment = '' } = (await searchParams) ?? {}
+export default async function BookedPage({ params, searchParams }: Props) {
   const payload = await getPayload({ config })
-  // The choices for the filter, and the one chosen (none when the address names no known equipment).
-  const choices = (await payload.find({ collection: 'equipment', sort: 'name', depth: 0, limit: 100 })).docs
-  const chosen = choices.find((item) => item.slug === equipment)
-  const rooms = (
+  const { slug } = await params
+  const clinic = (
     await payload.find({
       collection: 'clinics',
-      where: chosen ? { equipment: { in: [chosen.id] } } : {},
-      sort: 'name',
+      where: { slug: { equals: slug } },
       depth: 0,
-      limit: 100,
+      limit: 1,
+      joins: false,
     })
-  ).docs
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: ROOMS_IMAGE } }, limit: 1 })).docs[0]
+  ).docs[0]
+  if (!clinic) notFound()
+
+  // The booking named in the link, if its signature is right. Bookings are private, so this server
+  // code reads it with overrideAccess: true, and only its time slot (select): never the name or e-mail.
+  const id = bookingIdFromRef((await searchParams).ref)
+  const booking =
+    id === null
+      ? null
+      : await payload.findByID({
+          collection: 'bookings',
+          id,
+          depth: 0,
+          select: { timeSlot: true, member: true },
+          overrideAccess: true,
+          disableErrors: true,
+        })
+  const slotId = typeof booking?.timeSlot === 'number' ? booking.timeSlot : null
+  const slot =
+    slotId === null
+      ? null
+      : await payload.findByID({
+          collection: 'timeSlots',
+          id: slotId,
+          depth: 0,
+          joins: false,
+          disableErrors: true,
+        })
+  // The booking must also be for THIS room: a link to another clinic's booking shows nothing.
+  const confirmed = slot !== null && slot.clinic === clinic.id
+
+  if (!confirmed) {
+    return (
+      <div className="pb-6">
+        <PageTitle title="Booking confirmation" tone="yellow" />
+        <Notice tone="warning" label="Please note" className="max-w-3xl">
+          <p className="font-heading text-xl font-extrabold">
+            We can&apos;t show this booking confirmation.
+          </p>
+          <p>
+            The link may be incomplete or out of date. The room&apos;s page shows its times and how
+            many places each one has left.
+          </p>
+          <ButtonLink href={`/rooms/${clinic.slug}`} variant="secondary" className="mt-2 w-fit">
+            Back to the room
+          </ButtonLink>
+        </Notice>
+      </div>
+    )
+  }
+
+  // The place, from the Site facts global (src/globals/SiteFacts.ts), so the user knows where to go.
+  const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
+
+  // The optional members' area (src/lib/membersArea.ts): say that this booking is in the account, but
+  // only to the member it belongs to. While the area is off this asks for nothing at all, and the page
+  // is exactly the one everyone else sees.
+  const member = membersAreaOn() ? await signedInMember(payload, await headers()) : null
+  const inAccount = member !== null && booking?.member === member.id
 
   return (
-    <div className="grid gap-block pb-6">
-      <PageTitle title="Rooms" intro="Choose a room for your group, then book an hour on its page." image={imageFrom(picture)} />
-
-      <form method="get" className="flex flex-wrap items-end gap-3">
-        <div className="grid gap-2">
-          <Label htmlFor="equipment">Equipment</Label>
-          <NativeSelect id="equipment" name="equipment" defaultValue={chosen?.slug ?? ''}>
-            <NativeSelectOption value="">Any equipment</NativeSelectOption>
-            {choices.map((item) => (
-              <NativeSelectOption key={item.id} value={item.slug}>
-                {item.name}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
+    <div className="pb-6">
+      {/* The analytics step "booking_saved" (src/lib/analytics.ts): only here, where the booking is
+          known to be saved. Nothing about the booking itself is sent. once: the browser tab remembers
+          (sessionStorage) that this booking was counted, so a reload or Back does not count it again.
+          It cannot know about other tabs or browsers: this confirmation link opened again later, or
+          shared and opened by someone else, counts once more. So read booking_saved as "confirmations
+          seen": close to, but not exactly, the number of bookings (that number is in /admin). */}
+      <TrackStep event="booking_saved" once={String(id)} />
+      <PageTitle title="Booking saved" />
+      <div className="grid max-w-3xl gap-block">
+        <Notice tone="success" label="Saved" role="status">
+          {/* "Your booking is saved." and the made-up-data notice: src/content/campus-cycle.ts. */}
+          <p className="font-semibold">{BOOKING_CONFIRMATION}</p>
+          {inAccount && (
+            <p>
+              This booking is in your account. <Link href="/account">My bookings</Link>
+            </p>
+          )}
+        </Notice>
+        <section aria-labelledby="booking" className="framed grid gap-4 p-6 offset-mint">
+          <h2 id="booking" className="text-xl">
+            Your booking
+          </h2>
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
+            <dt className="text-ink-soft">Room</dt>
+            <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{clinic.name}</dd>
+            <dt className="text-ink-soft">Time</dt>
+            <dd className="font-semibold">{formatSlotTime(slot.startsAt)}</dd>
+            {facts.place && (
+              <>
+                <dt className="text-ink-soft">Place</dt>
+                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{facts.place}</dd>
+              </>
+            )}
+          </dl>
+        </section>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href={`/rooms/${clinic.slug}`} variant="secondary">
+            Back to the room
+          </ButtonLink>
+          <ButtonLink href="/" variant="quiet">
+            Home
+          </ButtonLink>
         </div>
-        <Button type="submit">Show rooms</Button>
-      </form>
-
-      {/* role="status": a screen reader reads out how many rooms the filter left. */}
-      <p role="status" className="font-semibold">
-        {chosen ? `Rooms with ${chosen.name}: ${rooms.length}` : `All rooms: ${rooms.length}`}
-      </p>
-
-      {rooms.length === 0 && !chosen ? (
-        <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">The rooms open soon</p>
-          <p>When they open, you can book an hour on this page for your group.</p>
-        </Notice>
-      ) : rooms.length === 0 ? (
-        <Notice tone="warning" label="No room" className="max-w-3xl">
-          <p>No room matches this filter.</p>
-          <ButtonLink href="/rooms" variant="secondary" className="mt-2 w-fit">Show all rooms</ButtonLink>
-        </Notice>
-      ) : (
-        <ul className="grid max-w-3xl gap-block">
-          {rooms.map((room) => (
-            <li key={room.id} className="grid">
-              <FramedCard title={room.name} href={`/rooms/${room.slug}`} accent="coral" headingLevel="h2">
-                <p className="font-semibold">{formatWhen(room)}</p>
-                <p>{room.summary}</p>
-                <ButtonLink href={`/rooms/${room.slug}`} className="w-fit">Book an hour</ButtonLink>
-              </FramedCard>
-            </li>
-          ))}
-        </ul>
-      )}
+      </div>
     </div>
   )
 }
