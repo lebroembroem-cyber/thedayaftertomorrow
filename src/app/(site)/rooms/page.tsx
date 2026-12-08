@@ -22,7 +22,8 @@ const ROOMS_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
   title: 'Rooms',
-  description: 'The rooms of Thedayaftertomorrow festival, with what each one has. Book a time slot in the room you want.',
+  description:
+    'The rooms of Thedayaftertomorrow festival, with what each one has. Book a time slot in the room you want.',
 }
 
 // The address's ?equipment=... (Next.js passes it; a test may call the page without it).
@@ -32,7 +33,9 @@ export default async function RoomsPage({ searchParams }: Props = {}) {
   const { equipment = '' } = (await searchParams) ?? {}
   const payload = await getPayload({ config })
   // The choices for the filter, and the one chosen (none when the address names no known equipment).
-  const choices = (await payload.find({ collection: 'equipment', sort: 'name', depth: 0, limit: 100 })).docs
+  const choices = (
+    await payload.find({ collection: 'equipment', sort: 'name', depth: 0, limit: 100 })
+  ).docs
   const chosen = choices.find((item) => item.slug === equipment)
   const rooms = (
     await payload.find({
@@ -43,7 +46,13 @@ export default async function RoomsPage({ searchParams }: Props = {}) {
       limit: 100,
     })
   ).docs
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: ROOMS_IMAGE } }, limit: 1 })).docs[0]
+  const picture = (
+    await payload.find({
+      collection: 'media',
+      where: { filename: { contains: ROOMS_IMAGE } },
+      limit: 1,
+    })
+  ).docs[0]
 
   return (
     <div className="grid gap-block pb-6">
@@ -81,16 +90,25 @@ export default async function RoomsPage({ searchParams }: Props = {}) {
       ) : rooms.length === 0 ? (
         <Notice tone="warning" label="No room" className="max-w-3xl">
           <p>No room matches this filter.</p>
-          <ButtonLink href="/rooms" variant="secondary" className="mt-2 w-fit">Show all rooms</ButtonLink>
+          <ButtonLink href="/rooms" variant="secondary" className="mt-2 w-fit">
+            Show all rooms
+          </ButtonLink>
         </Notice>
       ) : (
-        <ul className="grid max-w-3xl gap-block">
+        <ul className="grid gap-block sm:grid-cols-2 lg:grid-cols-3">
           {rooms.map((room) => (
             <li key={room.id} className="grid">
-              <FramedCard title={room.name} href={`/rooms/${room.slug}`} accent="coral" headingLevel="h2">
+              <FramedCard
+                title={room.name}
+                href={`/rooms/${room.slug}`}
+                accent="coral"
+                headingLevel="h2"
+              >
                 <p className="font-semibold">{formatWhen(room)}</p>
                 <p>{room.summary}</p>
-                <ButtonLink href={`/rooms/${room.slug}`} className="w-fit">Book a time slot</ButtonLink>
+                <ButtonLink href={`/rooms/${room.slug}`} className="w-fit">
+                  Book a time slot
+                </ButtonLink>
               </FramedCard>
             </li>
           ))}
