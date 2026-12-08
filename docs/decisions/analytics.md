@@ -1,132 +1,68 @@
 # Decision: analytics
 
-Whether the site measures how it is used, and with which tool. Its reader comes later, with one
-question: can I change this, and what happens if I do? The starter's
-analytics are off until `NEXT_PUBLIC_ANALYTICS` names a tool; see `src/lib/analytics.ts`.
+Written by: Léon (leonpyfferoen)
 
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
+Whether the site measures how it is used, and with which tool. The starter's analytics are off until
+`NEXT_PUBLIC_ANALYTICS` names a tool; see `src/lib/analytics.ts`.
 
 ## The question
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write in one sentence what had to be decided. Add the need or the requirement behind
-it, and what you want the numbers to tell you.
-
-**Example:** Do we measure how the site is used, and with which tool? The library wants to know how
-many people who open an event's page go on to reserve a seat (requirement R1).
-
-</td></tr></table>
-
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we measure how our festival site is used, and with which tool?
+- **The need or requirement behind it:** The organisers want to know how many visitors look at the
+  rooms and go on to book a time slot (R1), so that they can plan the festival.
 
 ## Options considered
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write at least two options, one row each: what the option would give, and what it
-would cost. One of them is the simplest thing, which is the first row here. The other usual options
-for analytics are Vercel Web Analytics, which the starter can switch on, and Matomo, only if someone
-already hosts it for you. Add a row for each further option.
-
-**Example:** No analytics: it costs nothing and collects nothing, but we cannot see whether anyone
-opens an event's page.
-
-</td></tr></table>
-
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No analytics | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No analytics | Nothing to set up, and no data about our users leaves the site. | We cannot see how many people open the rooms or the booking page. |
+| Vercel Web Analytics | Page views per page, referrers, devices and countries, in the Vercel project we already use. The starter already holds its code. | Free up to 50,000 events a month on the Hobby plan, with a reporting window of one month. No custom events on the free plan. |
+| Matomo | Detailed statistics, and the data can stay on a server we choose. | Someone must host and maintain a Matomo server, and nobody in our team does. |
 
 ## The decision
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write the option you chose as one sentence. Once it is installed, add what you
-installed, where its settings are, and how you checked that it does what you expected: the grading
-list asks for it. Until then, write "Not installed yet" on those lines. In a team, name who took part
-in the decision. Working alone, delete that line.
-
-**Example:** We chose Vercel Web Analytics. It is switched on with `NEXT_PUBLIC_ANALYTICS=vercel` in
-Vercel's settings and with **Enable** on the project's Analytics tab. We opened the live site with
-the browser's Network tab open, and saw the request named `view` that records a page view.
-
-</td></tr></table>
-
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** Vercel Web Analytics.
+- **What we installed, and where its settings are:** The file `.env.production` in the root of the
+  repository holds `NEXT_PUBLIC_ANALYTICS=vercel` (pull request #12). The site loads the script in
+  `src/app/(site)/layout.tsx`. In Vercel, the project's Analytics tab is switched on by the owner of
+  the Vercel project.
+- **How we checked that it does what we expected:** On 8 December 2026, after the merge, we opened
+  the live site with the browser's Network tab open and reloaded it. We saw the request for
+  `script.js` and then the request named `view`, which Vercel answered with status 200: that is the
+  page view being recorded.
+- **Who took part in the decision:** Léon (leonpyfferoen).
 
 ## Why
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Give each reason with its evidence: what you checked before you decided. Then say what
-that evidence cannot tell you. Two or three reasons are enough.
-
-**Example:** It needs no second account, because the site already runs on Vercel. We read Vercel's
-pricing page: the free plan includes page views. That page cannot tell us whether page views alone
-will answer our question.
-
-</td></tr></table>
-
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** It needs no second account and no extra server, because our site already runs
+  on Vercel and the starter already holds the code: switching it on took one line. We read Vercel's
+  pricing page: the Hobby plan includes 50,000 events a month, far more than a course project needs.
+  We read Vercel's privacy page: it uses no third-party cookies and records page views anonymously.
+- **What this evidence cannot tell us:** Page views show how many people open the rooms and the booking
+  page, but not how many bookings are saved. That number is in /admin, under Bookings.
 
 ## Consequences
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write what you accepted with the choice, both the good and the bad. One line for each
-point below is enough.
-
-**Example:** On the free plan we see page views only, so we cannot count saved reservations. To
-leave the tool, we remove the setting and switch Analytics off in Vercel.
-
-</td></tr></table>
-
-- **Its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO: what you cannot learn, and what the free plan leaves out
-- **How we could leave the tool later:** TODO:
-- **The data it collects about our users, and whether it needs a cookie banner:** TODO:
+- **Its cost in money and in time:** Free on the Hobby plan; it took one pull request to switch on.
+- **Who maintains it:** The owner of the Vercel project (role: releases and repository).
+- **What we give up:** We see page views only. Custom events, such as a saved booking, and a reporting
+  window longer than one month need the paid Pro plan. When the site passes 50,000 events in a month,
+  Vercel pauses the collection.
+- **How we could leave the tool later:** Remove the line from `.env.production` in a pull request, and
+  switch Analytics off in the Vercel project. The site then loads no analytics script at all.
+- **The data it collects about our users, and whether it needs a cookie banner:** Per page view: the
+  time, the page, the referrer, the country, the browser, the operating system and the device type.
+  No cookies, and no data that identifies a person, so we need no cookie banner. Our privacy page says
+  that we count page views with Vercel Web Analytics.
 
 ## Facts read on
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List each provider's page you read, with its link and the date you read it. Plans and
-limits change, so the date tells the next reader how old the facts are. Add a row for each page.
-
-**Example:** Vercel's pricing page for Web Analytics, with its link, read on 20 April 2026.
-
-</td></tr></table>
-
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Vercel: Pricing for Web Analytics | https://vercel.com/docs/analytics/limits-and-pricing | 8 December 2026 |
+| Vercel: Web Analytics, Privacy and Compliance | https://vercel.com/docs/analytics/privacy-policy | 8 December 2026 |
 
 ## Review when
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Name the event that should make someone look at this decision again. One line is
-enough.
-
-**Example:** We review it when the library asks how many reservations come from each event's page,
-because the free plan cannot answer that.
-
-</td></tr></table>
-
-TODO: when to review it.
+We review it when the organisers want to count saved bookings in the analytics, because the free plan
+cannot do that, or when Vercel reports that we are near the 50,000 events a month.
