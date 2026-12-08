@@ -2,36 +2,43 @@
 // the page itself in <main>, and the footer. The admin (/admin) has its own frame in (payload).
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
-import { Hanken_Grotesk } from 'next/font/google'
+import { Poppins } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { SITE_TITLE } from '@/content/thedayaftertomorrow'
 import './globals.css'
 
-// Hanken Grotesk, free to share (SIL Open Font Licence). next/font downloads it once, while the site is
-// built, and serves it from this site itself: no request to Google from the user's browser.
-const hanken = Hanken_Grotesk({
+// Poppins, free to share (SIL Open Font Licence): a round, bold festival font. next/font downloads it
+// once, while the site is built, and serves it from this site itself: no request to Google from the
+// user's browser. Poppins has no variable version, so it lists the weights the site uses.
+const poppins = Poppins({
   subsets: ['latin'],
+  weight: ['400', '600', '700', '800'],
   display: 'swap',
-  variable: '--font-hanken-grotesk',
+  variable: '--font-poppins',
 })
 
 export const metadata: Metadata = {
   // The site's name on the home page's tab; every other page gives its own part, and the name is added
   // after it (src/content/campus-cycle.ts, SITE_TITLE).
   title: SITE_TITLE,
-description: 'Thedayaftertomorrow: a music festival that brings together live performances and great vibes.',
+  description:
+    'Thedayaftertomorrow: a music festival that brings together live performances and great vibes.',
 }
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={hanken.variable}>
+    <html lang="en" className={poppins.variable}>
       <body className="flex min-h-screen flex-col">
         <Header />
         {/* tabIndex -1: the skip link can move the keyboard's focus here in every browser. It is not a
             stop for Tab, and it is not a control, so it shows no focus ring (not for a mouse click either). */}
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-page flex-1 px-gutter focus:outline-none">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-page flex-1 px-gutter focus:outline-none"
+        >
           {children}
         </main>
         <Footer />
