@@ -16,6 +16,7 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 const LINKS = [
+  { href: '/opening-hours', label: 'Opening hours' },
   { href: '/', label: 'Home' },
   { href: '/rooms', label: 'Rooms' },
   { href: '/about', label: 'About' },
