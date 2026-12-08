@@ -40,26 +40,30 @@
 
 @theme {
   /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
+  /* Colour: The Day After Tomorrow festival palette. Contrast ratios: docs/design-rationale.md. */
+  --color-ink: #1f0a3d;
+  --color-ink-soft: #5a4778;
   --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  --color-line: #d9cfe8;
+  --color-link: #7c1fd6;
+  --color-focus: #7c1fd6;
+  --color-blue-tint: #f1e9ff;
 
   --color-mint: #33dfc8;
   --color-mint-tint: #b5ebe4;
   --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
+  --color-purple: #8b3dff;
+  --color-purple-tint: #dcc8ff;
+  --color-purple-wash: #f5efff;
+  --color-coral: #ff2e88;
+  --color-coral-tint: #ffc2dc;
+  --color-coral-wash: #fff0f6;
   --color-yellow: #ffcf11;
   --color-yellow-tint: #ffeeac;
   --color-yellow-wash: #fff9df;
+
+  /* The site's signature colour: offsets behind framed items, the marker on the current page. */
+  --color-brand: var(--color-coral);
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
   --color-brand: var(--color-mint);
@@ -74,9 +78,9 @@
   --color-info: var(--color-link);
   --color-info-wash: var(--color-blue-tint);
 
-  /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
-  --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
+  /* Type: next/font (in layout.tsx) puts the font's real name in --font-poppins. */
+  --font-heading: var(--font-poppins), system-ui, sans-serif;
+  --font-body: var(--font-poppins), system-ui, sans-serif;
   --font-sans: var(--font-body);
 
   --text-sm: 0.875rem;
