@@ -39,7 +39,6 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
   /* Colour: The Day After Tomorrow festival palette. Contrast ratios: docs/design-rationale.md. */
   --color-ink: #1f0a3d;
   --color-ink-soft: #5a4778;
@@ -65,8 +64,6 @@
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
   --color-brand: var(--color-coral);
 
-  /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: var(--color-mint);
 
   /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
   --color-success: var(--color-mint);
