@@ -51,11 +51,11 @@ project must be transferred to an account of the festival organisation.
 5. **Directions to the festival.** The map on the contact page shows the place, but gives no route
    by public transport or by car.
 
-- **What does not work yet, or could break:** On 9 December 2026 every time slot on the live site
-  was in the past, so the booking task could not be done; the picture in the home page's hero gave a
-  404, because its file is missing in Vercel Blob. Vercel builds no preview for a pull request by a
-  member who is not in the Vercel project. Not tested: the booking form with a screen reader on a
-  phone, and our usability test had only one participant.
+- - **What does not work yet, or could break:** On 9 December 2026 every time slot on the live site
+  was in the past and the hero picture was missing; both were repaired the same day in `/admin`. They
+  can break again: time slots run out, and nothing warns us. Vercel builds no preview for a pull
+  request by a member who is not in the Vercel project. Not tested: the booking form with a screen
+  reader on a phone, and our usability test had only one participant.
 - **What to do about it:** Before each festival, add time slots in the future in `/admin`, and do the
   booking task once on the live site. Upload the hero picture again in `/admin`, under Media. Add
   every member to the Vercel project, or check a pull request on the live site right after its merge.
