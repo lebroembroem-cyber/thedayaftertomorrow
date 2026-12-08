@@ -38,6 +38,19 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
+      {/* The map: OpenStreetMap's own embed, from openstreetmap.org (Share, then HTML). The title says
+          what the frame shows; the link below opens the same map for people who cannot use the frame. */}
+      <iframe
+        title="Map: where the festival takes place, Parc de la Boverie in Liège"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=5.5720%2C50.6300%2C5.5840%2C50.6360&layer=mapnik&marker=50.6330%2C5.5780"
+        loading="lazy"
+        className="h-80 w-full max-w-(--container-reading) rounded-frame border border-line"
+      />
+      <p>
+        <a href="https://www.openstreetmap.org/?mlat=50.6330&mlon=5.5780#map=16/50.6330/5.5780">
+          Open the map on its own page
+        </a>
+      </p>
     </PlainPage>
   )
 }
