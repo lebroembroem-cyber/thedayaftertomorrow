@@ -30,7 +30,7 @@ made-up city library. It runs author talks, a reading group and story hours for 
 
 </td></tr></table>
 
-- **The promise:** The Day After Tomorrow helps festival visitors to find festival information and book tickets, so that the organisers can manage attendance and plan the event.
+- **The promise:** The Day After Tomorrow helps festival visitors find a suitable festival room and book a time slot, so that the organisers can manage room bookings and plan the event.
 - **Who runs it:** The Day After Tomorrow festival team.
 - **What it offers:** Festival information, artist line-ups, ticket booking and contact information.
 - **Real or made up:** Made up.
