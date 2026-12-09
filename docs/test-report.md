@@ -83,6 +83,9 @@ and a child without asking.
 - **Fixed or not fixed:** fixed
 - **What we changed:** We made the Stages menu item more visible and moved it closer to Home.
 - **Pull request:** #9
+  
+- **Retest:** On 9 December 2026, a fellow learner repeated the same task. The participant found the Stages menu immediately and completed the task without help.
+
 
 ## The release check
 
