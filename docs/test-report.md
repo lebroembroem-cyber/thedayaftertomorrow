@@ -103,6 +103,7 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 </td></tr></table>
 
 - **Device and browser:** Laptop with Chrome and phone with Safari.
+- **Network:** Home wifi
 - **What we found with the keyboard only, and at phone width:** ll pages could be reached and used with keyboard navigation. The layout remained usable on mobile screens.
 - **Our decision:** Release!
 
