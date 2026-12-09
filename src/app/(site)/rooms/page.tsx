@@ -23,7 +23,7 @@ const ROOMS_IMAGE = 'clinic-tools'
 
 // The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
 // in /admin and put its file name here.
-const CLINIC_IMAGE = 'festival-page'
+const CLINIC_IMAGE = 'festival-stage'
 
 export const metadata: Metadata = {
   title: 'Rooms',
