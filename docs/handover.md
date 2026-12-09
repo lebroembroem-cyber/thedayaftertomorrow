@@ -27,7 +27,7 @@ project must be transferred to an account of the festival organisation.
 | Access | Releases and repository | The owner of the GitHub repository and of the Vercel project, and every editor in `/admin` can add another editor. | 8 December 2026, when a member who had just been added as a collaborator pushed his first branch. |
 | Updates | Releases and repository | The owner of the GitHub repository. | Never. |
 | Monitoring | Research and testing | Anyone, on the live site; Vercel Analytics through the owner of the Vercel project. | 9 December 2026, when a member did the booking task on the live site and found that every time slot was in the past. |
-| Backup and restore | No role yet | The owner of the Vercel project, through Neon. | Never. Gap: nobody has made a copy of the database or tried to put one back. |
+| Backup and restore | Releases and repository | The owner of the Vercel project, through Neon. | Never. Gap: nobody has made a copy of the database or tried to put one back. |
 | Ownership | Releases and repository | The owner of the GitHub repository and of the Vercel project. | Never. Gap: the accounts belong to one member, not to the festival. |
 
 - **Who edits which content in `/admin`:** The member with the role informational task keeps the
@@ -51,7 +51,7 @@ project must be transferred to an account of the festival organisation.
 5. **Directions to the festival.** The map on the contact page shows the place, but gives no route
    by public transport or by car.
 
-- - **What does not work yet, or could break:** On 9 December 2026 every time slot on the live site
+- **What does not work yet, or could break:** On 9 December 2026 every time slot on the live site
   was in the past and the hero picture was missing; both were repaired the same day in `/admin`. They
   can break again: time slots run out, and nothing warns us. Vercel builds no preview for a pull
   request by a member who is not in the Vercel project. Not tested: the booking form with a screen
@@ -65,8 +65,7 @@ project must be transferred to an account of the festival organisation.
 
 - **Bookings saved:** counted in `/admin`, under Bookings, every week. With 0 new bookings in a week
   before the festival, do the booking task yourself on the live site.
-- **Time slots open:** counted on the live site, at `/rooms`, every week. When a room shows "No times
-  yet", or fewer than 2 time slots are open in all rooms together, add time slots in `/admin`.
+- **Time slots open:** Count the available time slots on the live site at `/rooms` every week. Action threshold: fewer than 2 available time slots in total across all rooms (0 or 1). When this threshold is reached, the owner of the content model and data role adds new future time slots in `/admin`.
 - **Visitors:** page views read in Vercel Analytics every week. With fewer than 20 page views of
   `/rooms` in a week before the festival, check that the home page links to the rooms and that the
   site is announced.
