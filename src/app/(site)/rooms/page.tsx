@@ -1,7 +1,4 @@
-// The festival rooms, /rooms, with a filter in the address: /rooms?equipment=<slug> lists only the
-// rooms that have that equipment. The filter is a plain form that sends with GET, so it works without
-// JavaScript, the Back button returns to it, and a filtered list can be bookmarked or shared.
-// The rooms are stored in the collection 'clinics' (labelled Rooms in /admin), the equipment in 'equipment'.
+
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
@@ -16,27 +13,26 @@ import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
 
-// The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
-// in /admin and put its file name here.
 const ROOMS_IMAGE = 'festival-stage'
 
 export const metadata: Metadata = {
-  title: 'Rooms',
+  title: 'Festival Areas',
   description:
-    'The rooms of Thedayaftertomorrow festival, with what each one has. Book a time slot in the room you want.',
+    'Explore the different festival areas of The Day After Tomorrow and select your preferred arrival window.',
 }
 
-// The address's ?equipment=... (Next.js passes it; a test may call the page without it).
 type Props = { searchParams?: Promise<{ equipment?: string }> }
 
 export default async function RoomsPage({ searchParams }: Props = {}) {
   const { equipment = '' } = (await searchParams) ?? {}
   const payload = await getPayload({ config })
-  // The choices for the filter, and the one chosen (none when the address names no known equipment).
+
   const choices = (
     await payload.find({ collection: 'equipment', sort: 'name', depth: 0, limit: 100 })
   ).docs
+
   const chosen = choices.find((item) => item.slug === equipment)
+
   const rooms = (
     await payload.find({
       collection: 'clinics',
@@ -46,6 +42,7 @@ export default async function RoomsPage({ searchParams }: Props = {}) {
       limit: 100,
     })
   ).docs
+
   const picture = (
     await payload.find({
       collection: 'media',
@@ -57,16 +54,16 @@ export default async function RoomsPage({ searchParams }: Props = {}) {
   return (
     <div className="grid gap-block pb-6">
       <PageTitle
-        title="Rooms"
-        intro="Find the festival room that suits you, then book a time slot on its page."
+        title="Festival Areas"
+        intro="Discover our stages, food and festival experiences. Explore your favourite areas and select your preferred arrival window."
         image={imageFrom(picture)}
       />
 
       <form method="get" className="flex flex-wrap items-end gap-3">
         <div className="grid gap-2">
-          <Label htmlFor="equipment">Equipment</Label>
+          <Label htmlFor="equipment">Facilities</Label>
           <NativeSelect id="equipment" name="equipment" defaultValue={chosen?.slug ?? ''}>
-            <NativeSelectOption value="">Any equipment</NativeSelectOption>
+            <NativeSelectOption value="">All Facilities</NativeSelectOption>
             {choices.map((item) => (
               <NativeSelectOption key={item.id} value={item.slug}>
                 {item.name}
@@ -74,24 +71,25 @@ export default async function RoomsPage({ searchParams }: Props = {}) {
             ))}
           </NativeSelect>
         </div>
-        <Button type="submit">Show rooms</Button>
+        <Button type="submit">Show Festival Areas</Button>
       </form>
 
-      {/* role="status": a screen reader reads out how many rooms the filter left. */}
       <p role="status" className="font-semibold">
-        {chosen ? `Rooms with ${chosen.name}: ${rooms.length}` : `All rooms: ${rooms.length}`}
+        {chosen
+          ? `Festival Areas with ${chosen.name}: ${rooms.length}`
+          : `All Festival Areas: ${rooms.length}`}
       </p>
 
       {rooms.length === 0 && !chosen ? (
-        <Notice tone="warning" label="Not open yet" className="max-w-3xl">
+        <Notice tone="warning" label="Coming Soon" className="max-w-3xl">
           <p className="font-heading text-xl font-extrabold">Festival programme coming soon</p>
-          <p>When the rooms open, you can book a time slot on this page.</p>
+          <p>Once our festival areas are announced, you can explore them and plan your arrival here.</p>
         </Notice>
       ) : rooms.length === 0 ? (
-        <Notice tone="warning" label="No room" className="max-w-3xl">
-          <p>No room matches this filter.</p>
+        <Notice tone="warning" label="No Festival Area Found" className="max-w-3xl">
+          <p>No festival areas match your selected filter.</p>
           <ButtonLink href="/rooms" variant="secondary" className="mt-2 w-fit">
-            Show all rooms
+            Explore All Festival Areas
           </ButtonLink>
         </Notice>
       ) : (
@@ -107,7 +105,7 @@ export default async function RoomsPage({ searchParams }: Props = {}) {
                 <p className="font-semibold">{formatWhen(room)}</p>
                 <p>{room.summary}</p>
                 <ButtonLink href={`/rooms/${room.slug}`} className="w-fit">
-                  Book a time slot
+                  Select Your Arrival Window
                 </ButtonLink>
               </FramedCard>
             </li>
