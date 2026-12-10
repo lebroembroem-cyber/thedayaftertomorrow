@@ -38,7 +38,7 @@ export const CAMPUS_CYCLE = {
   email: 'hello@thedayaftertomorrow.example',
   
   // Only the puncture workshop has a stated end time. The others have none on purpose: never make one
-  // up. The gear workshop must end by 15:00 (its latestEnd), because the Saturday repair clinic uses
+  // up. The gear workshop must end by 15:00 (its latestEnd), because the Saturday Rooms uses
   // the same room from 15:00. That is a limit, not an end time.
   workshops: [
     {
@@ -99,7 +99,7 @@ export const CAMPUS_CYCLE = {
       description: 'Everyday jobs on your own bicycle: mending a puncture and adjusting your brakes.',
     },
   ],
-  // The Saturday repair clinic's price list. The fact sheet gives only each repair's name and price,
+  // The Saturday Rooms's price list. The fact sheet gives only each repair's name and price,
   // so the seed leaves each repair's description empty: typing the price into it would keep a second
   // copy that goes stale when an editor changes the price. An editor can add a description in /admin.
   repairs: [

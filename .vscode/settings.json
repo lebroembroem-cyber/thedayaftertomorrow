@@ -1,4 +1,5 @@
 {
+  "git.autofetch": true,
   "npm.packageManager": "npm",
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "[typescript]": {

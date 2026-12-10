@@ -23,7 +23,7 @@ export const dynamic = 'force-dynamic'
 
 // The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
 // in /admin and put its file name here.
-const CLINIC_IMAGE = 'clinic-tools'
+const ROOMS_IMAGE = 'festival-stage'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -81,7 +81,7 @@ export default async function ClinicPage({ params }: Props) {
   }))
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
+  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: ROOMS_IMAGE } }, limit: 1 })).docs[0]
   // The place, from the Site facts global (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
@@ -93,10 +93,10 @@ export default async function ClinicPage({ params }: Props) {
 
   return (
     <article className="pb-6">
-      <ParentLink href="/rooms" label="Repair clinic" current={clinic.name} />
+      <ParentLink href="/rooms" label="Rooms" current={clinic.name} />
       <PageTitle
         title={clinic.name}
-        intro="Choose a time, book it here, and bring your bicycle for a check or a repair."
+        intro="Choose an hour and book it here for your group."
         image={imageFrom(picture)}
         className="mt-3 sm:mt-4"
       />
@@ -125,7 +125,7 @@ export default async function ClinicPage({ params }: Props) {
 
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
-            <h2 id="about" className="text-2xl">About the clinic</h2>
+            <h2 id="about" className="text-2xl">About the room</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}       {(clinic.equipment ?? []).length > 0 && (
          <section aria-labelledby="equipment" className="grid gap-3">
            <h2 id="equipment" className="text-2xl">Equipment</h2>
