@@ -46,6 +46,13 @@ export const Clinics: CollectionConfig = {
         description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
       },
     },
+      {
+  name: 'image',
+  type: 'upload',
+  relationTo: 'media',
+  required: false,
+},
+
     // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
         { name: 'equipment', type: 'relationship', relationTo: 'equipment', hasMany: true },
         {

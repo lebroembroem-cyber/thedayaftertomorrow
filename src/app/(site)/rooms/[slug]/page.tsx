@@ -81,16 +81,7 @@ export default async function ClinicPage({ params }: Props) {
   }))
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: ROOMS_IMAGE } }, limit: 1 })).docs[0]
-  // The place, from the Site facts global (src/globals/SiteFacts.ts).
-  const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
-
-  // The optional members' area (src/lib/membersArea.ts): who is logged in, so the form can say that
-  // this booking will be saved to their account and fill in their name and e-mail address. While the
-  // area is off this asks for nothing at all - not the request's headers, and not the members
-  // collection - and the form below is exactly the one everyone else sees.
-  const member = membersAreaOn() ? await signedInMember(payload, await headers()) : null
-
+  
   return (
     <article className="pb-6">
       <ParentLink href="/rooms" label="Rooms" current={clinic.name} />

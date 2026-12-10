@@ -269,6 +269,7 @@ export interface Clinic {
    * If your course gave you a personal code for warm-up 4, put it in this summary.
    */
   summary: string;
+  image?: (number | null) | Media;
   equipment?: (number | Equipment)[] | null;
   /**
    * How many people fit in the room.
@@ -566,6 +567,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   startTime?: T;
   endTime?: T;
   summary?: T;
+  image?: T;
   equipment?: T;
   capacity?: T;
   timeSlots?: T;
