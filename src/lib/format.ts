@@ -17,16 +17,15 @@ type When = {
 }
 
 export function formatWhen({
-  day,
   startTime,
   endTime,
   latestEnd,
 }: When): string {
-  if (endTime) return `${day} ${startTime}–${endTime}`
+  if (endTime) return `${startTime}–${endTime}`
 
   return latestEnd
-    ? `${day} from ${startTime}, ends${KEEP_TOGETHER}by${KEEP_TOGETHER}${latestEnd}`
-    : `${day} from ${startTime}`
+    ? `From ${startTime}, ends${KEEP_TOGETHER}by${KEEP_TOGETHER}${latestEnd}`
+    : `From ${startTime}`
 }
 
 export function formatSlotTime(startsAt: string | Date): string {
